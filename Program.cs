@@ -1,0 +1,30 @@
+﻿using Advent2026.Challenges;
+using Spectre.Console;
+
+AnsiConsole.Write(new FigletText("Advent of Code")
+    .Centered()
+    .Color(Color.Green));
+
+AnsiConsole.Write(new FigletText("2026")
+    .Centered()
+    .Color(Color.Red));
+
+AnsiConsole.WriteLine();
+
+while (true) {
+    var day = AnsiConsole.Prompt(
+        new SelectionPrompt<string>()
+            .Title("Which day?")
+            .AddChoices(Day1.Title));
+
+    switch (day)
+    {
+        case Day1.Title:
+            Day1.Run();
+            break;
+
+        default:
+            AnsiConsole.MarkupLine("[red]Invalid selection[/]");
+            break;
+    }
+}
