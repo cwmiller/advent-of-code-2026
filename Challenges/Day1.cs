@@ -2,7 +2,7 @@
 
 namespace Advent2026.Challenges
 {
-    internal class Day1
+    internal static class Day1
     {
         public const string Title = "Day 1: Dusty Shed";
 
