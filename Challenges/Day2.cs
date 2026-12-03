@@ -40,12 +40,12 @@ namespace Advent2026.Challenges
         {
             var counts = new int[NumWaypoints];
 
-            foreach (var wp in input)
+            foreach (var waypoint in input)
             {
-                counts[Order.IndexOf(wp)]++;
+                counts[Order.IndexOf(waypoint)]++;
             }
 
-            var rearranged = new string('r', counts[0]);
+            var rearranged = new string(Order[0], counts[0]);
 
             for (var i = NumWaypoints - 1; i > 0; i--)
             {
@@ -60,23 +60,23 @@ namespace Advent2026.Challenges
         private static int CalculateSteps(IEnumerable<char> waypoints)
         {
             var steps = 0;
-            var curIdx = 0;
+            var cur = 0;
 
-            foreach (var wp in waypoints)
+            foreach (var waypoint in waypoints)
             {
-                var wpIdx = Order.IndexOf(wp);
+                var dest = Order.IndexOf(waypoint);
 
-                if (wpIdx > curIdx)
+                if (dest > cur)
                 {
-                    steps += (wpIdx - curIdx);
+                    steps += (dest - cur);
                 }
                 else
                 {
-                    steps += (NumWaypoints - curIdx);
-                    steps += wpIdx;
+                    steps += (NumWaypoints - cur);
+                    steps += dest;
                 }
 
-                curIdx = wpIdx;
+                cur = dest;
             }
 
             return steps;
