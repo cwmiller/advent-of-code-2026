@@ -15,12 +15,17 @@ while (true) {
     var day = AnsiConsole.Prompt(
         new SelectionPrompt<string>()
             .Title("Which day?")
-            .AddChoices(Day1.Title));
+            .AddChoices(Day1.Title)
+            .AddChoices(Day2.Title));
 
     switch (day)
     {
         case Day1.Title:
             Day1.Run();
+            break;
+
+        case Day2.Title:
+            Day2.Run();
             break;
 
         default:
