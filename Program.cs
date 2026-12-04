@@ -16,7 +16,8 @@ while (true) {
         new SelectionPrompt<string>()
             .Title("Which day?")
             .AddChoices(Day1.Title)
-            .AddChoices(Day2.Title));
+            .AddChoices(Day2.Title)
+            .AddChoices(Day3.Title));
 
     switch (day)
     {
@@ -26,6 +27,10 @@ while (true) {
 
         case Day2.Title:
             Day2.Run();
+            break;
+
+        case Day3.Title:
+            Day3.Run();
             break;
 
         default:
