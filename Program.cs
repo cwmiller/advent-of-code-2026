@@ -18,7 +18,8 @@ while (true) {
             .AddChoices(Day1.Title)
             .AddChoices(Day2.Title)
             .AddChoices(Day3.Title)
-            .AddChoices(Day4.Title));
+            .AddChoices(Day4.Title)
+            .AddChoices(Day5.Title));
 
     switch (day)
     {
@@ -36,6 +37,10 @@ while (true) {
 
         case Day4.Title:
             Day4.Run();
+            break;
+
+        case Day5.Title:
+            Day5.Run();
             break;
 
         default:
