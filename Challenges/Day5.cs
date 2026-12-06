@@ -1,8 +1,4 @@
 ﻿using Spectre.Console;
-using System;
-using System.Collections.Generic;
-using System.Reflection.Metadata.Ecma335;
-using System.Text;
 using System.Text.RegularExpressions;
 
 namespace Advent2026.Challenges
@@ -154,9 +150,10 @@ namespace Advent2026.Challenges
 
                 foundValues.Add(value);
 
-
-                var child = new TreeNode(value);
-                child.Children = BuildTreeChildren(steps.HasValue ? steps - 1 : null, value, buttons, foundValues);
+                var child = new TreeNode(value)
+                {
+                    Children = BuildTreeChildren(steps.HasValue ? steps - 1 : null, value, buttons, foundValues);
+                };
 
                 children.Add(child);
             }
@@ -173,7 +170,6 @@ namespace Advent2026.Challenges
             {
                 values.AddRange(GetAllValuesFromTree(child));
             }
-
 
             return values.Distinct();
         }
