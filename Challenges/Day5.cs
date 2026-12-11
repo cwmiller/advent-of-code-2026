@@ -152,7 +152,7 @@ namespace Advent2026.Challenges
 
                 var child = new TreeNode(value)
                 {
-                    Children = BuildTreeChildren(steps.HasValue ? steps - 1 : null, value, buttons, foundValues);
+                    Children = BuildTreeChildren(steps.HasValue ? steps - 1 : null, value, buttons, foundValues)
                 };
 
                 children.Add(child);
