@@ -19,5 +19,13 @@
         public static Vec operator *(Vec a, Vec b) => a.Mul(b);
 
         public static Vec operator /(Vec a, Vec b) => a.Div(b);
+
+        public static Vec Up = new(0, -1);
+
+        public static Vec Right = new(1, 0);
+
+        public static Vec Down = new(0, 1);
+        
+        public static Vec Left = new(-1, 0);
     }
 }
